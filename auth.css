@@ -1,0 +1,39 @@
+/* Sweet & Sour – login / signup layout v6 */
+body { background: var(--ss-bg, #FAF7F2); }
+.ss-auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.2rem; background: var(--ss-bg, #FAF7F2); }
+.ss-auth { width: 100%; max-width: 410px; background: #fff; border-radius: 18px; padding: 1.6rem 1.4rem 1.4rem; box-shadow: 0 10px 40px rgba(0,0,0,.08); border: 1px solid rgba(0,0,0,.05); }
+.ss-auth .brand { text-align: center; margin-bottom: 1.1rem; }
+.ss-auth .brand .logo { width: 84px; height: 84px; border-radius: 50%; object-fit: contain; margin: 0 auto .6rem; display: block; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.ss-auth .brand h1 { font: 600 1.45rem 'Playfair Display', 'Noto Sans Gujarati', serif; margin: 0; color: var(--ss-text, #1E1E2A); }
+.ss-auth .brand p { margin: .3rem 0 0; font-size: .85rem; color: #6b7280; }
+.ss-welcome { background: color-mix(in srgb, var(--ss-primary, #1A8CFF) 9%, #fff); border-radius: 10px; padding: .6rem .8rem; font-size: .82rem; margin-bottom: .9rem; text-align: center; display: none; }
+.ss-welcome.show { display: block; }
+.ss-social { display: grid; gap: .6rem; }
+.ss-social button { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 46px; border-radius: 12px; font: 600 .9rem 'Poppins', sans-serif; cursor: pointer; transition: transform .15s, box-shadow .2s; border: 1px solid #d9dde3; background: #fff; color: #1f2937; }
+.ss-social button:active { transform: scale(.985); }
+.ss-social button:disabled { opacity: .6; cursor: default; }
+.ss-social .btn-apple { background: #000; color: #fff; border-color: #000; }
+.ss-social img, .ss-social svg { width: 20px; height: 20px; }
+.ss-auth .divider { display: flex; align-items: center; gap: .8rem; font-size: .72rem; letter-spacing: .12em; color: #9ca3af; margin: 1.1rem 0; text-transform: uppercase; }
+.ss-auth .divider::before, .ss-auth .divider::after { content: ""; flex: 1; height: 1px; background: #e5e7eb; }
+.ss-auth .form-group { margin-bottom: .85rem; }
+.ss-auth .form-group label { display: block; font-size: .78rem; font-weight: 500; margin-bottom: .3rem; color: #4b5563; }
+.ss-auth input[type=email], .ss-auth input[type=password], .ss-auth input[type=text], .ss-auth input[type=tel] { width: 100%; min-height: 46px; border: 1px solid #d9dde3; border-radius: 12px; padding: 0 .9rem; font: 400 .92rem 'Poppins', sans-serif; background: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
+.ss-auth input:focus { border-color: #1f2937; box-shadow: 0 0 0 3px rgba(31,41,55,.1); }
+.ss-pw { position: relative; } .ss-pw input { padding-right: 3rem; }
+.ss-pw button { position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; background: none; color: #6b7280; cursor: pointer; border-radius: 50%; }
+.ss-auth .form-options { display: flex; justify-content: flex-end; margin: -.2rem 0 .9rem; font-size: .8rem; }
+.ss-auth .form-options a { color: var(--ss-primary, #1A8CFF); font-weight: 500; }
+.ss-auth .auth-btn { width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--ss-primary, #1A8CFF); color: #fff; font: 600 .95rem 'Poppins', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .5rem; }
+.ss-auth .auth-btn:disabled { opacity: .7; cursor: default; }
+.ss-auth .auth-btn .spinner { display: none; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.5); border-top-color: #fff; border-radius: 50%; animation: ssSpin .7s linear infinite; }
+.ss-auth .auth-btn.btn-loading .spinner { display: inline-block; }
+@keyframes ssSpin { to { transform: rotate(360deg); } }
+.ss-auth .auth-footer { text-align: center; margin-top: 1.1rem; font-size: .85rem; color: #6b7280; }
+.ss-auth .auth-footer a { color: var(--ss-primary, #1A8CFF); font-weight: 600; }
+.ss-hint { display: none; margin-top: .7rem; font-size: .82rem; background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 10px; padding: .6rem .8rem; }
+.ss-hint.show { display: block; } .ss-hint a { font-weight: 600; text-decoration: underline; color: inherit; }
+.ss-auth .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.ss-auth .privacy-check { margin: 0 0 .9rem; }
+.ss-auth ::selection { background: rgba(30,30,42,.14); color: inherit; }
+@media (max-width: 420px) { .ss-auth { padding: 1.3rem 1rem; border-radius: 14px; } }

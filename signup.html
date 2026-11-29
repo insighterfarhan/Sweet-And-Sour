@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#183b5c">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sweet & Sour · Create Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
+    <style>
+        .auth-card .brand h2 span { color: var(--primary-blue); }
+        .terms { font-size: 0.7rem; color: var(--gray-500); text-align: center; margin-top: 0.4rem; }
+        .terms a { color: var(--primary-blue); }
+    </style>
+<link rel="preconnect" href="https://wsrv.nl" crossorigin>
+<link rel="preconnect" href="https://i.ibb.co" crossorigin>
+<script src="img-optimizer.js"></script>
+<style>.privacy-check{display:flex;align-items:flex-start;gap:8px;margin:0 0 1rem;font-size:.8rem;line-height:1.5;color:#555;cursor:pointer}.privacy-check input{margin-top:3px;width:17px;height:17px;flex-shrink:0;accent-color:#245;cursor:pointer}.privacy-check a{color:#245;text-decoration:underline}.privacy-check.error{color:#b91c1c}.privacy-check.error input{outline:2px solid #b91c1c;outline-offset:1px}</style>
+    <meta name="robots" content="noindex, nofollow">
+<script src="theme-boot.js"></script>
+</head>
+<body>
+    <div class="auth-page ss-auth-page">
+        <div class="auth-card ss-auth">
+            <div class="brand">
+                <img src="logo.png" alt="Sweet &amp; Sour" class="logo" onerror="this.style.display='none'" />
+                <h1>Create your account</h1>
+                <p>Join Sweet &amp; Sour for faster checkout and order tracking</p>
+            </div>
+            <div class="ss-welcome" id="newUserWelcome">Welcome! We couldn't find an account for this email, so let's set one up.</div>
+            <label class="privacy-check" id="privacyCheckWrap"><input type="checkbox" id="privacyCheck" /> <span>I have read and agree to the <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a> and consent to Sweet &amp; Sour using my details to process my account and orders.</span></label>
+            <div class="ss-social">
+                <button type="button" class="btn-google" id="googleSignupBtn"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" /> Continue with Google</button>
+                <button type="button" class="btn-apple" id="appleSignupBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 1.43c0 1.14-.46 2.22-1.2 3.01-.8.86-2.1 1.52-3.16 1.44-.13-1.1.42-2.25 1.15-3 .82-.85 2.2-1.46 3.21-1.45zM20.5 17.1c-.55 1.27-.82 1.84-1.53 2.96-1 1.56-2.4 3.5-4.14 3.51-1.55.02-1.95-1-4.05-.99-2.1.01-2.54 1.01-4.09.99-1.74-.02-3.07-1.77-4.07-3.33C-.2 15.9-.5 10.8 1.9 8.1c1.1-1.24 2.78-2.2 4.4-2.2 1.64 0 2.67 1.01 4.03 1.01 1.32 0 2.12-1.01 4.02-1.01 1.43 0 2.95.78 4.05 2.13-3.56 1.95-2.98 7.03.1 9.07z"/></svg> Continue with Apple</button>
+            </div>
+            <div class="divider">or</div>
+            <form id="signupForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group"><label for="firstName">First Name</label><input type="text" id="firstName" placeholder="John" required /></div>
+                    <div class="form-group"><label for="lastName">Last Name</label><input type="text" id="lastName" placeholder="Doe" required /></div>
+                </div>
+                <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="your@email.com" required /></div>
+                <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" placeholder="+91 9876543210" /></div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Min 6 characters" required minlength="6" />
+                    <div class="password-strength" id="passwordStrength">
+                        <span class="bar" id="pwBar1"></span><span class="bar" id="pwBar2"></span>
+                        <span class="bar" id="pwBar3"></span><span class="bar" id="pwBar4"></span>
+                    </div>
+                    <div class="password-hint" id="passwordHint">Use 6+ characters with letters and numbers</div>
+                </div>
+                <div class="form-group"><label for="confirmPassword">Confirm Password</label><input type="password" id="confirmPassword" placeholder="Confirm password" required /></div>
+                <button type="submit" class="auth-btn" id="signupBtn">
+                    <span class="spinner"></span>
+                    <span class="btn-text">Create account</span>
+                </button>
+            </form>
+            <div class="auth-footer">Already have an account? <a href="login.html" id="toLogin">Log in</a></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast"></div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "firebase/app": "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js",
+                "firebase/auth": "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js",
+                "firebase/firestore": "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import { initializeApp } from 'firebase/app';
+        import { getAuth, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, updateProfile } from 'firebase/auth';
+        import { signInWithApple } from './auth-apple.js';
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, Timestamp } from 'firebase/firestore';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAfGWLLJ-bmMrbkhLkdwhxIo2QrW7mYKQA",
+            authDomain: "sweet-and-sour-aa364.firebaseapp.com",
+            projectId: "sweet-and-sour-aa364",
+            storageBucket: "sweet-and-sour-aa364.firebasestorage.app",
+            messagingSenderId: "1046434031562",
+            appId: "1:1046434031562:web:b325998964afbfe4105133"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        const form = document.getElementById('signupForm');
+        const signupBtn = document.getElementById('signupBtn');
+        const toast = document.getElementById('toast');
+        const googleBtn = document.getElementById('googleSignupBtn');
+        const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('confirmPassword');
+        const passwordHint = document.getElementById('passwordHint');
+        let toastTimer = null;
+
+        function showToast(message, type = 'error') {
+            toast.textContent = message;
+            toast.className = `toast-container ${type}`;
+            toast.style.display = 'block';
+            requestAnimationFrame(() => toast.classList.add('show'));
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.style.display = 'none', 400); }, 3000);
+        }
+
+        function setLoading(loading) {
+            if (loading) { signupBtn.classList.add('btn-loading'); signupBtn.disabled = true; }
+            else { signupBtn.classList.remove('btn-loading'); signupBtn.disabled = false; }
+        }
+
+        function checkPasswordStrength(password) {
+            let score = 0;
+            if (password.length >= 6) score++;
+            if (password.length >= 10) score++;
+            if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score++;
+            if (/[0-9]/.test(password) || /[^A-Za-z0-9]/.test(password)) score++;
+            return score;
+        }
+
+        function updatePasswordStrength() {
+            const password = passwordInput.value;
+            const score = checkPasswordStrength(password);
+            const bars = document.querySelectorAll('#passwordStrength .bar');
+            bars.forEach((bar, index) => {
+                bar.className = 'bar';
+                if (index < score) {
+                    if (score <= 1) bar.classList.add('weak');
+                    else if (score <= 2) bar.classList.add('medium');
+                    else bar.classList.add('strong');
+                }
+            });
+            if (password.length === 0) { passwordHint.textContent = 'Use 6+ characters with letters and numbers'; passwordHint.style.color = 'var(--gray-400)'; }
+            else if (score <= 1) { passwordHint.textContent = 'Weak password - add more characters'; passwordHint.style.color = '#D32F2F'; }
+            else if (score <= 2) { passwordHint.textContent = 'Medium password - add uppercase and numbers'; passwordHint.style.color = '#F59E0B'; }
+            else { passwordHint.textContent = 'Strong password!'; passwordHint.style.color = 'var(--accent)'; }
+        }
+
+        passwordInput.addEventListener('input', updatePasswordStrength);
+
+        confirmInput.addEventListener('input', function() {
+            if (this.value.length > 0 && this.value !== passwordInput.value) this.style.borderColor = '#D32F2F';
+            else if (this.value.length > 0) this.style.borderColor = 'var(--accent)';
+            else this.style.borderColor = 'var(--gray-200)';
+        });
+
+        function privacyOk() {
+            const c = document.getElementById('privacyCheck');
+            const w = document.getElementById('privacyCheckWrap');
+            if (!c.checked) { w.classList.add('error'); showToast('Please accept the Privacy Policy to continue', 'error'); c.focus(); return false; }
+            w.classList.remove('error'); return true;
+        }
+        document.getElementById('privacyCheck').addEventListener('change', () => document.getElementById('privacyCheckWrap').classList.remove('error'));
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!privacyOk()) return;
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = passwordInput.value;
+            const confirmPassword = confirmInput.value;
+
+            if (!firstName || !lastName) { showToast('Please enter your full name', 'error'); return; }
+            if (!email || !email.includes('@')) { showToast('Please enter a valid email address', 'error'); return; }
+            if (password.length < 6) { showToast('Password must be at least 6 characters', 'error'); return; }
+            if (password !== confirmPassword) { showToast('Passwords do not match', 'error'); return; }
+
+            setLoading(true);
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                await updateProfile(user, { displayName: `${firstName} ${lastName}` });
+                await setDoc(doc(db, 'users', user.uid), {
+                    uid: user.uid,
+                    email: user.email,
+                    name: `${firstName} ${lastName}`,
+                    firstName: firstName,
+                    lastName: lastName,
+                    phone: phone || '',
+                    role: 'customer',
+                    status: 'active',
+                    profileComplete: false,
+                    emailVerified: user.emailVerified || false,
+                    createdAt: Timestamp.now(),
+                    updatedAt: Timestamp.now()
+                });
+                showToast('Account created! Please complete your profile.', 'success');
+                setTimeout(() => { window.location.href = 'account-setup.html'; }, 2000);
+            } catch (error) {
+                let message = 'Signup failed. Please try again.';
+                if (error.code === 'auth/email-already-in-use') { message = 'This email is already registered. Please log in instead.'; document.getElementById('toLogin').href = 'login.html?email=' + encodeURIComponent(email); }
+                else if (error.code === 'auth/invalid-email') message = 'Invalid email address.';
+                else if (error.code === 'auth/weak-password') message = 'Password is too weak.';
+                else if (error.code === 'auth/network-request-failed') message = 'Network error. Please check your connection.';
+                showToast(message, 'error');
+                setLoading(false);
+            }
+        });
+
+        googleBtn.addEventListener('click', async () => {
+            if (!privacyOk()) return;
+            googleBtn.disabled = true;
+            googleBtn.style.opacity = '0.6';
+            try {
+                const result = await signInWithPopup(auth, provider);
+                const user = result.user;
+                const userDocRef = doc(db, 'users', user.uid);
+                const userDoc = await getDoc(userDocRef);
+                if (!userDoc.exists()) {
+                    await setDoc(userDocRef, {
+                        uid: user.uid,
+                        email: user.email,
+                        name: user.displayName || user.email?.split('@')[0] || 'User',
+                        firstName: user.displayName?.split(' ')[0] || '',
+                        lastName: user.displayName?.split(' ').slice(1).join(' ') || '',
+                        phone: user.phoneNumber || '',
+                        role: 'customer',
+                        status: 'active',
+                        profileComplete: false,
+                        emailVerified: user.emailVerified || false,
+                        createdAt: Timestamp.now(),
+                        updatedAt: Timestamp.now()
+                    });
+                    showToast('Google sign up successful! Please complete your profile.', 'success');
+                    setTimeout(() => { window.location.href = 'account-setup.html'; }, 2000);
+                } else {
+                    const existingData = userDoc.data();
+                    await updateDoc(userDocRef, {
+                        name: user.displayName || existingData.name || 'User',
+                        email: user.email,
+                        phone: user.phoneNumber || existingData.phone || '',
+                        updatedAt: Timestamp.now()
+                    });
+                    if (existingData.profileComplete !== true) {
+                        setTimeout(() => { window.location.href = 'account-setup.html'; }, 2000);
+                    } else {
+                        showToast('Welcome back!', 'success');
+                        setTimeout(() => { window.location.href = 'index.html'; }, 2000);
+                    }
+                }
+            } catch (error) {
+                let message = 'Google sign up failed. Please try again.';
+                if (error.code === 'auth/popup-closed-by-user') message = 'Popup was closed.';
+                else if (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment' || error.code === 'auth/cancelled-popup-request') {
+                    showToast('Opening secure Google sign-up...', 'info');
+                    await signInWithRedirect(auth, provider);
+                    return;
+                }
+                else if (error.code === 'auth/unauthorized-domain') message = 'This website domain is not authorized in Firebase Authentication.';
+                else if (error.code === 'auth/account-exists-with-different-credential') message = 'Account already exists with this email.';
+                showToast(message, 'error');
+            } finally {
+                googleBtn.disabled = false;
+                googleBtn.style.opacity = '1';
+            }
+        });
+
+        document.getElementById('appleSignupBtn').addEventListener('click', async function () {
+            if (!privacyOk()) return;
+            this.disabled = true;
+            const r = await signInWithApple(auth, db);
+            if (r.ok) { showToast('Account ready! Welcome to Sweet & Sour.', 'success'); setTimeout(() => { window.location.href = 'account-setup.html'; }, 1200); }
+            else if (!r.redirecting && r.message) showToast(r.message, r.silent ? 'info' : 'error');
+            this.disabled = false;
+        });
+        (function () {
+            const q = new URLSearchParams(location.search), em = q.get('email');
+            if (em) document.getElementById('email').value = em;
+            if (q.get('new') === '1') document.getElementById('newUserWelcome').classList.add('show');
+            if (em) document.getElementById('toLogin').href = 'login.html?email=' + encodeURIComponent(em);
+        })();
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                try {
+                    const docRef = doc(db, 'users', user.uid);
+                    const docSnap = await getDoc(docRef);
+                    if (docSnap.exists()) {
+                        const data = docSnap.data();
+                        if (data.profileComplete === true) window.location.href = 'index.html';
+                        else window.location.href = 'account-setup.html';
+                    } else {
+                        await setDoc(docRef, { uid:user.uid, name:user.displayName || user.email?.split('@')[0] || 'User', email:user.email || '', phone:user.phoneNumber || '', role:'customer', status:'active', profileComplete:false, emailVerified:user.emailVerified || false, createdAt:Timestamp.now(), updatedAt:Timestamp.now() });
+                        window.location.href = 'account-setup.html';
+                    }
+                } catch (error) { console.error(error); }
+            }
+        });
+    </script>
+<a class="floating-whatsapp" href="https://wa.me/917698242215" target="_blank" rel="noopener noreferrer" aria-label="Chat with Sweet and Sour on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<script src="floating-whatsapp.js" defer></script>
+<style>.floating-whatsapp{position:fixed;right:18px;bottom:18px;z-index:9999;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;font-size:1.8rem;box-shadow:0 4px 16px rgba(0,0,0,.22);text-decoration:none}.floating-whatsapp:hover{transform:translateY(-2px);color:#fff}</style>
+
+<script src="site-config.js"></script><script src="site-footer.js"></script><script src="sound-effects.js" defer></script>
+<script type="module" src="presence.js"></script>
+</body>
+</html>

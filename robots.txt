@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /account.html
+Disallow: /account-setup.html
+Disallow: /orders.html
+Disallow: /order-details.html
+Disallow: /order-success.html
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /wishlist.html
+Disallow: /forgot-password.html
+Sitemap: https://aonesweetandsour.com/sitemap.xml
